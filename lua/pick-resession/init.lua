@@ -34,7 +34,7 @@ local function generate_sessions(dir)
         local rawsessions = (dir ~= nil) and require("resession").list({ dir = dir }) or require("resession").list()
         local sessions = {}
         for idx, session in ipairs(rawsessions) do
-            local formatted = session:gsub("__", ":/"):gsub("_", "/"):gsub(":/", "/")
+            local formatted = session:gsub("_", "/"):gsub("//", "/")
             --- @type snacks.picker.Item
             sessions[#sessions + 1] = {
                 score = 0,
