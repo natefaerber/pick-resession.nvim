@@ -24,7 +24,7 @@ end
 local function format_session_item(item)
     local icon, display_value = apply_icon(item.display_value)
     return {
-        { icon.icon, icon.highlight },
+        { icon.icon,     icon.highlight },
         { display_value, "Normal" },
     }
 end
@@ -34,7 +34,7 @@ local function generate_sessions(dir)
         local rawsessions = (dir ~= nil) and require("resession").list({ dir = dir }) or require("resession").list()
         local sessions = {}
         for idx, session in ipairs(rawsessions) do
-            local formatted = session:gsub("__", ":/"):gsub("_", "/")
+            local formatted = session:gsub("__", ":/"):gsub("_", "/"):gsub(":/", "/")
             --- @type snacks.picker.Item
             sessions[#sessions + 1] = {
                 score = 0,
